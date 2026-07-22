@@ -1,0 +1,33 @@
+@baseUrl = http://localhost:3000
+
+### Create To-Do
+POST {{baseUrl}}/todos
+Content-Type: application/json
+
+{
+  "title": "Complete assignment",
+  "description": "Finish serverless API demo"
+}
+
+### List To-Dos
+GET {{baseUrl}}/todos
+
+### Get Single To-Do
+@todoId = replace-with-created-id
+GET {{baseUrl}}/todos/{{todoId}}
+
+### Update To-Do
+PUT {{baseUrl}}/todos/{{todoId}}
+Content-Type: application/json
+
+{
+  "title": "Updated assignment",
+  "description": "Updated description",
+  "status": "pending"
+}
+
+### Mark To-Do Completed
+PATCH {{baseUrl}}/todos/{{todoId}}/complete
+
+### Delete To-Do
+DELETE {{baseUrl}}/todos/{{todoId}}
