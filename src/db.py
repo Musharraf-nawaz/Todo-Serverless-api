@@ -44,7 +44,11 @@ def get_todo(todo_id: str) -> dict | None:
 def list_todos() -> list[dict]:
     table = get_table()
     response = table.scan()
-    return response.get("Items", [])
+    items = list(response.get("Items", []))
+    while cursor := response.get("LastEvaluatedKey"):
+        response = table.scan(ExclusiveStartKey=cursor)
+        items.extend(response.get("Items", []))
+    return items
 
 
 def update_todo(todo_id: str, updates: dict) -> dict | None:
