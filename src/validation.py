@@ -11,12 +11,16 @@ class ValidationError(Exception):
         self.code = code
 
 
+def _reject_json_constant(value: str) -> None:
+    raise ValidationError("Malformed JSON in request body", "INVALID_JSON")
+
+
 def parse_json_body(body: str | None) -> dict:
     if body is None or body.strip() == "":
         raise ValidationError("Request body is required", "INVALID_JSON")
 
     try:
-        payload = json.loads(body)
+        payload = json.loads(body, parse_constant=_reject_json_constant)
     except json.JSONDecodeError as exc:
         raise ValidationError("Malformed JSON in request body", "INVALID_JSON") from exc
 
